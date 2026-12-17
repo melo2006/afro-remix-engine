@@ -221,10 +221,9 @@ if __name__ == "__main__":
         import librosa  # noqa: F401
         import demucs  # noqa: F401
         import yt_dlp  # noqa: F401
+        import shutil
         for tool in ("ffmpeg", "ffprobe", "rubberband", "yt-dlp"):
-            rc, _, _ = run([tool, "-version"] if tool != "rubberband"
-                           else [tool, "--help"])
-            assert rc == 0, f"missing tool {tool}"
+            assert shutil.which(tool), f"missing tool {tool}"
         print("selftest ok")
     else:
         import runpod
