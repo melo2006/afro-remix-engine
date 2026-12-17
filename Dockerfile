@@ -25,7 +25,8 @@ ENV DEBIAN_FRONTEND=noninteractive \
     PYTHONUNBUFFERED=1 \
     TORCH_HOME=/opt/torch-home \
     HF_HOME=/opt/hf-cache \
-    AFRO_WORK=/tmp/afro-remix
+    AFRO_WORK=/tmp/afro-remix \
+    PATH=/opt/venvs/afro/bin:$PATH
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
         ffmpeg \

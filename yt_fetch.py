@@ -15,6 +15,7 @@ against any copyrighted song during the build test.
 """
 
 import subprocess
+import sys
 from pathlib import Path
 
 
@@ -34,7 +35,7 @@ def fetch_youtube_audio(youtube_url: str, workdir: Path) -> Path:
     workdir.mkdir(parents=True, exist_ok=True)
     raw_base = workdir / "youtube_source"
     rc, out, err = run([
-        "yt-dlp",
+        sys.executable, "-m", "yt_dlp",
         "-f", "bestaudio/best",
         "--no-playlist",
         "--no-warnings",
